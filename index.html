@@ -52,10 +52,16 @@
     scroll-behavior: auto;
   }
 
-  html, body {
-    min-height: 100%;
-    overflow-x: hidden;
-  }
+ html {
+  min-height: 100%;
+  overflow-x: clip; /* clip не создаёт ломающий скролл-контейнер */
+}
+
+body {
+  min-height: 100%;
+  min-height: 100dvh; /* правильная высота на телефоне с учётом адресной строки */
+  overflow-x: clip;
+}
 
   body {
     font-family: var(--font-body);
@@ -67,7 +73,6 @@
       var(--blue-3) 70%,
       var(--blue-4) 100%
     );
-    background-attachment: fixed;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -192,6 +197,14 @@
   }
 
   @media (hover: none), (max-width: 768px) {
+      body {
+    background-attachment: scroll;
+  }
+  .feature-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.88); /* плотнее вместо блюра */
+  }
     body { cursor: auto; }
     a, button, .logo, .feature-card, .buy-btn { cursor: pointer; }
     .cursor-dot { display: none; }
